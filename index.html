@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Shreesha 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ffe4e1);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 60px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    width: 90%;
+    max-width: 520px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #d6336c;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.countdown {
+    margin-top: 20px;
+    font-size: 18px;
+    background: #fff0f5;
+    padding: 12px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Happy Birthday 🎉</h1>
+
+        <h2>
+            My most wonderful person,<br>
+            <b>Shreesha 💕</b>
+        </h2>
+
+        <p>
+            Every second brings us closer to a day made just for you.<br>
+            Your presence makes everything brighter and happier.<br><br>
+            <b>I'm waiting for that wonderful day 😉</b>
+        </p>
+
+        <div class="countdown" id="timer">
+            Calculating time left...
+        </div>
+    </div>
+</div>
+
+<script>
+// Birthday: 27 December, 12:00 AM (local time)
+const birthday = new Date(new Date().getFullYear(), 11, 27, 0, 0, 0);
+
+function updateCountdown() {
+    const now = new Date();
+    let diff = birthday - now;
+
+    if (diff <= 0) {
+        document.getElementById("timer").innerHTML =
+            "🎂 It's Your Birthday, Shreesha! 💖🎉";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+        days + " Days • " +
+        hours + " Hours • " +
+        minutes + " Minutes • " +
+        seconds + " Seconds";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
